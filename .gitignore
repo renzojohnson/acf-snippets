@@ -1,0 +1,10 @@
+.DS_Store
+*.swp
+.idea/
+.vscode/
+__pycache__/
+research-*.md
+BLUEPRINT.md
+BLUEPRINT--*.md
+audit_*.py
+check_*.py

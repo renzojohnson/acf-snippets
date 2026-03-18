@@ -1,0 +1,2361 @@
+{
+    "ACF Get: Field": {
+        "prefix": "acf:get:field",
+        "body": [
+            "\\$${1:value} = get_field('${2:field_name}', ${3:false});",
+            "$0"
+        ],
+        "description": "Get field value from current or specific post (post_id, 'user_N', 'term_N', 'option')"
+    },
+    "ACF Get: Field Object": {
+        "prefix": "acf:get:field_object",
+        "body": [
+            "\\$${1:field_obj} = get_field_object('${2:field_name}', ${3:false});",
+            "if (\\$${1:field_obj}) {",
+            "\t\\$label = \\$${1:field_obj}['label'];",
+            "\t\\$value = \\$${1:field_obj}['value'];",
+            "\t\\$type = \\$${1:field_obj}['type'];",
+            "}",
+            "$0"
+        ],
+        "description": "Get field object with all settings (label, value, type, choices, etc.)"
+    },
+    "ACF Get: Field Objects": {
+        "prefix": "acf:get:field_objects",
+        "body": [
+            "\\$${1:fields} = get_field_objects(${2:false});",
+            "if (\\$${1:fields}) {",
+            "\tforeach (\\$${1:fields} as \\$field_name => \\$field) {",
+            "\t\techo \\$field['label'] . ': ' . \\$field['value'];",
+            "\t}",
+            "}",
+            "$0"
+        ],
+        "description": "Get all field objects for a post"
+    },
+    "ACF Get: Fields": {
+        "prefix": "acf:get:fields",
+        "body": [
+            "\\$${1:fields} = get_fields(${2:false});",
+            "if (\\$${1:fields}) {",
+            "\t$0",
+            "}",
+            ""
+        ],
+        "description": "Get all field values as associative array for a post"
+    },
+    "ACF Get: Sub Field": {
+        "prefix": "acf:get:sub_field",
+        "body": [
+            "\\$${1:value} = get_sub_field('${2:sub_field_name}');",
+            "$0"
+        ],
+        "description": "Get sub field value (inside have_rows loop)"
+    },
+    "ACF Get: Sub Field Object": {
+        "prefix": "acf:get:sub_field_object",
+        "body": [
+            "\\$${1:sub_field} = get_sub_field_object('${2:sub_field_name}');",
+            "$0"
+        ],
+        "description": "Get sub field object with all settings"
+    },
+    "ACF Get: From Post": {
+        "prefix": "acf:get:from_post",
+        "body": [
+            "\\$${1:value} = get_field('${2:field_name}', ${3:post_id});",
+            "$0"
+        ],
+        "description": "Get field value from a specific post ID"
+    },
+    "ACF Get: From User": {
+        "prefix": "acf:get:from_user",
+        "body": [
+            "\\$${1:value} = get_field('${2:field_name}', 'user_' . ${3:user_id});",
+            "$0"
+        ],
+        "description": "Get field value from a user profile"
+    },
+    "ACF Get: From Term": {
+        "prefix": "acf:get:from_term",
+        "body": [
+            "\\$${1:value} = get_field('${2:field_name}', 'term_' . ${3:term_id});",
+            "$0"
+        ],
+        "description": "Get field value from a taxonomy term"
+    },
+    "ACF Get: From Option": {
+        "prefix": "acf:get:from_option",
+        "body": [
+            "\\$${1:value} = get_field('${2:field_name}', 'option');",
+            "$0"
+        ],
+        "description": "Get field value from an options page"
+    },
+    "ACF Get: Unformatted": {
+        "prefix": "acf:get:unformatted",
+        "body": [
+            "\\$${1:raw_value} = get_field('${2:field_name}', ${3:false}, false);",
+            "$0"
+        ],
+        "description": "Get raw/unformatted field value (bypasses format_value filters)"
+    },
+    "ACF Get: Escaped": {
+        "prefix": "acf:get:escaped",
+        "body": [
+            "\\$${1:safe_value} = get_field('${2:field_name}', ${3:false}, true, true);",
+            "$0"
+        ],
+        "description": "Get HTML-escaped field value (ACF 6.2.6+, 4th param escape_html)"
+    },
+    "ACF The: Field": {
+        "prefix": "acf:the:field",
+        "body": [
+            "the_field('${1:field_name}', ${2:false});",
+            "$0"
+        ],
+        "description": "Display (echo) field value"
+    },
+    "ACF The: Sub Field": {
+        "prefix": "acf:the:sub_field",
+        "body": [
+            "the_sub_field('${1:sub_field_name}');",
+            "$0"
+        ],
+        "description": "Display (echo) sub field value inside have_rows loop"
+    },
+    "ACF The: Option": {
+        "prefix": "acf:the:option",
+        "body": [
+            "the_field('${1:field_name}', 'option');",
+            "$0"
+        ],
+        "description": "Display field value from an options page"
+    },
+    "ACF The: Escaped": {
+        "prefix": "acf:the:escaped",
+        "body": [
+            "the_field('${1:field_name}', ${2:false}, true, true);",
+            "$0"
+        ],
+        "description": "Display HTML-escaped field value (ACF 6.2.6+)"
+    },
+    "ACF The: Fallback": {
+        "prefix": "acf:the:fallback",
+        "body": [
+            "\\$${1:value} = get_field('${2:field_name}');",
+            "echo \\$${1:value} ? esc_html(\\$${1:value}) : '${3:Default text}';",
+            "$0"
+        ],
+        "description": "Display field value with a fallback if empty"
+    },
+    "ACF Update: Field": {
+        "prefix": "acf:update:field",
+        "body": [
+            "update_field('${1:field_name}', ${2:\\$value}, ${3:false});",
+            "$0"
+        ],
+        "description": "Update field value on current or specific post"
+    },
+    "ACF Update: Post": {
+        "prefix": "acf:update:post",
+        "body": [
+            "update_field('${1:field_name}', ${2:\\$value}, ${3:post_id});",
+            "$0"
+        ],
+        "description": "Update field value on a specific post"
+    },
+    "ACF Update: User": {
+        "prefix": "acf:update:user",
+        "body": [
+            "update_field('${1:field_name}', ${2:\\$value}, 'user_' . ${3:user_id});",
+            "$0"
+        ],
+        "description": "Update field value on a user profile"
+    },
+    "ACF Update: Term": {
+        "prefix": "acf:update:term",
+        "body": [
+            "update_field('${1:field_name}', ${2:\\$value}, 'term_' . ${3:term_id});",
+            "$0"
+        ],
+        "description": "Update field value on a taxonomy term"
+    },
+    "ACF Update: Option": {
+        "prefix": "acf:update:option",
+        "body": [
+            "update_field('${1:field_name}', ${2:\\$value}, 'option');",
+            "$0"
+        ],
+        "description": "Update field value on an options page"
+    },
+    "ACF Update: Repeater": {
+        "prefix": "acf:update:repeater",
+        "body": [
+            "update_field('${1:repeater_name}', array(",
+            "\tarray(",
+            "\t\t'${2:sub_field}' => '${3:value}',",
+            "\t),",
+            "), ${4:false});",
+            "$0"
+        ],
+        "description": "Update entire repeater field data as array of rows"
+    },
+    "ACF Update: Flex": {
+        "prefix": "acf:update:flex",
+        "body": [
+            "update_field('${1:flex_field}', array(",
+            "\tarray(",
+            "\t\t'acf_fc_layout' => '${2:layout_name}',",
+            "\t\t'${3:sub_field}' => '${4:value}',",
+            "\t),",
+            "), ${5:false});",
+            "$0"
+        ],
+        "description": "Update flexible content field data with layout key"
+    },
+    "ACF Update: Checkbox": {
+        "prefix": "acf:update:checkbox",
+        "body": [
+            "update_field('${1:field_name}', array('${2:value_1}', '${3:value_2}'), ${4:false});",
+            "$0"
+        ],
+        "description": "Update checkbox or multi-select field with array of values"
+    },
+    "ACF Update: Sub Field": {
+        "prefix": "acf:update:sub_field",
+        "body": [
+            "update_sub_field(array('${1:repeater_name}', ${2:1}, '${3:sub_field_name}'), ${4:\\$value}, ${5:false});",
+            "$0"
+        ],
+        "description": "Update a single sub field within a repeater row (array-path selector)"
+    },
+    "ACF Delete: Field": {
+        "prefix": "acf:delete:field",
+        "body": [
+            "delete_field('${1:field_name}', ${2:false});",
+            "$0"
+        ],
+        "description": "Delete field value from current or specific post"
+    },
+    "ACF Delete: User": {
+        "prefix": "acf:delete:user",
+        "body": [
+            "delete_field('${1:field_name}', 'user_' . ${2:user_id});",
+            "$0"
+        ],
+        "description": "Delete field value from a user profile"
+    },
+    "ACF Delete: Option": {
+        "prefix": "acf:delete:option",
+        "body": [
+            "delete_field('${1:field_name}', 'option');",
+            "$0"
+        ],
+        "description": "Delete field value from an options page"
+    },
+    "ACF Delete: Sub Field": {
+        "prefix": "acf:delete:sub_field",
+        "body": [
+            "delete_sub_field(array('${1:repeater_name}', ${2:1}, '${3:sub_field_name}'), ${4:false});",
+            "$0"
+        ],
+        "description": "Delete a sub field value using array-path selector"
+    },
+    "ACF Row: Loop": {
+        "prefix": "acf:row:loop",
+        "body": [
+            "if (have_rows('${1:repeater_name}')) :",
+            "\twhile (have_rows('${1:repeater_name}')) : the_row();",
+            "\t\t\\$${2:value} = get_sub_field('${3:sub_field}');",
+            "\t\t$0",
+            "\tendwhile;",
+            "endif;"
+        ],
+        "description": "Basic repeater/group loop with have_rows"
+    },
+    "ACF Row: Nested": {
+        "prefix": "acf:row:nested",
+        "body": [
+            "if (have_rows('${1:parent_repeater}')) :",
+            "\twhile (have_rows('${1:parent_repeater}')) : the_row();",
+            "\t\t\\$${2:parent_value} = get_sub_field('${3:parent_sub_field}');",
+            "\t\tif (have_rows('${4:child_repeater}')) :",
+            "\t\t\twhile (have_rows('${4:child_repeater}')) : the_row();",
+            "\t\t\t\t\\$${5:child_value} = get_sub_field('${6:child_sub_field}');",
+            "\t\t\t\t$0",
+            "\t\t\tendwhile;",
+            "\t\tendif;",
+            "\tendwhile;",
+            "endif;"
+        ],
+        "description": "Nested repeater loop (parent + child)"
+    },
+    "ACF Row: Flex": {
+        "prefix": "acf:row:flex",
+        "body": [
+            "if (have_rows('${1:flex_content}')) :",
+            "\twhile (have_rows('${1:flex_content}')) : the_row();",
+            "\t\tif (get_row_layout() === '${2:layout_name}') :",
+            "\t\t\t\\$${3:value} = get_sub_field('${4:sub_field}');",
+            "\t\t\t$0",
+            "\t\telseif (get_row_layout() === '${5:another_layout}') :",
+            "\t\t\t// Handle ${5:another_layout}",
+            "\t\tendif;",
+            "\tendwhile;",
+            "endif;"
+        ],
+        "description": "Flexible content loop with layout checks"
+    },
+    "ACF Row: Add": {
+        "prefix": "acf:row:add",
+        "body": [
+            "add_row('${1:repeater_name}', array(",
+            "\t'${2:sub_field}' => '${3:value}',",
+            "), ${4:false});",
+            "$0"
+        ],
+        "description": "Add a new row to a repeater field"
+    },
+    "ACF Row: Update": {
+        "prefix": "acf:row:update",
+        "body": [
+            "update_row('${1:repeater_name}', ${2:1}, array(",
+            "\t'${3:sub_field}' => '${4:value}',",
+            "), ${5:false});",
+            "$0"
+        ],
+        "description": "Update a specific row in a repeater (row index starts at 1)"
+    },
+    "ACF Row: Delete": {
+        "prefix": "acf:row:delete",
+        "body": [
+            "delete_row('${1:repeater_name}', ${2:1}, ${3:false});",
+            "$0"
+        ],
+        "description": "Delete a specific row from a repeater (row index starts at 1)"
+    },
+    "ACF Row: Reset": {
+        "prefix": "acf:row:reset",
+        "body": [
+            "reset_rows();",
+            "$0"
+        ],
+        "description": "Reset global row data after breaking out of a have_rows loop early"
+    },
+    "ACF Row: Index": {
+        "prefix": "acf:row:index",
+        "body": [
+            "\\$${1:index} = get_row_index();",
+            "$0"
+        ],
+        "description": "Get current row index (starts at 1, use inside have_rows loop)"
+    },
+    "ACF Register: Group": {
+        "prefix": "acf:register:group",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_local_field_group(array(",
+            "\t\t'key' => 'group_${1:key}',",
+            "\t\t'title' => '${2:Field Group Title}',",
+            "\t\t'fields' => array(",
+            "\t\t\tarray(",
+            "\t\t\t\t'key' => 'field_${3:field_key}',",
+            "\t\t\t\t'label' => '${4:Field Label}',",
+            "\t\t\t\t'name' => '${5:field_name}',",
+            "\t\t\t\t'type' => '${6|text,textarea,number,image,file,wysiwyg,select,true_false,repeater,flexible_content,group|}',",
+            "\t\t\t),",
+            "\t\t),",
+            "\t\t'location' => array(",
+            "\t\t\tarray(",
+            "\t\t\t\tarray(",
+            "\t\t\t\t\t'param' => '${7|post_type,post_template,options_page,taxonomy,user_form,block|}',",
+            "\t\t\t\t\t'operator' => '${8|==,!=|}',",
+            "\t\t\t\t\t'value' => '${9:post}',",
+            "\t\t\t\t),",
+            "\t\t\t),",
+            "\t\t),",
+            "\t\t'menu_order' => 0,",
+            "\t\t'position' => '${10|normal,acf_after_title,side|}',",
+            "\t\t'style' => '${11|default,seamless|}',",
+            "\t\t'label_placement' => '${12|top,left|}',",
+            "\t\t'instruction_placement' => '${13|label,field|}',",
+            "\t\t'active' => true,",
+            "\t\t'show_in_rest' => 0,",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Register a complete ACF field group with location rules and settings"
+    },
+    "ACF Register: Group Post Type": {
+        "prefix": "acf:register:group_post",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_local_field_group(array(",
+            "\t\t'key' => 'group_${1:key}',",
+            "\t\t'title' => '${2:Field Group Title}',",
+            "\t\t'fields' => array(",
+            "\t\t\t$0",
+            "\t\t),",
+            "\t\t'location' => array(",
+            "\t\t\tarray(",
+            "\t\t\t\tarray(",
+            "\t\t\t\t\t'param' => 'post_type',",
+            "\t\t\t\t\t'operator' => '==',",
+            "\t\t\t\t\t'value' => '${3:post}',",
+            "\t\t\t\t),",
+            "\t\t\t),",
+            "\t\t),",
+            "\t));",
+            "});"
+        ],
+        "description": "Register field group for a specific post type"
+    },
+    "ACF Register: Group Page Template": {
+        "prefix": "acf:register:group_page",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_local_field_group(array(",
+            "\t\t'key' => 'group_${1:key}',",
+            "\t\t'title' => '${2:Field Group Title}',",
+            "\t\t'fields' => array(",
+            "\t\t\t$0",
+            "\t\t),",
+            "\t\t'location' => array(",
+            "\t\t\tarray(",
+            "\t\t\t\tarray(",
+            "\t\t\t\t\t'param' => 'post_template',",
+            "\t\t\t\t\t'operator' => '==',",
+            "\t\t\t\t\t'value' => '${3:template-file.php}',",
+            "\t\t\t\t),",
+            "\t\t\t),",
+            "\t\t),",
+            "\t));",
+            "});"
+        ],
+        "description": "Register field group for a specific page template"
+    },
+    "ACF Register: Group Options": {
+        "prefix": "acf:register:group_options",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_local_field_group(array(",
+            "\t\t'key' => 'group_${1:key}',",
+            "\t\t'title' => '${2:Field Group Title}',",
+            "\t\t'fields' => array(",
+            "\t\t\t$0",
+            "\t\t),",
+            "\t\t'location' => array(",
+            "\t\t\tarray(",
+            "\t\t\t\tarray(",
+            "\t\t\t\t\t'param' => 'options_page',",
+            "\t\t\t\t\t'operator' => '==',",
+            "\t\t\t\t\t'value' => '${3:theme-general-settings}',",
+            "\t\t\t\t),",
+            "\t\t\t),",
+            "\t\t),",
+            "\t));",
+            "});"
+        ],
+        "description": "Register field group for an options page"
+    },
+    "ACF Register: Group Taxonomy": {
+        "prefix": "acf:register:group_taxonomy",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_local_field_group(array(",
+            "\t\t'key' => 'group_${1:key}',",
+            "\t\t'title' => '${2:Field Group Title}',",
+            "\t\t'fields' => array(",
+            "\t\t\t$0",
+            "\t\t),",
+            "\t\t'location' => array(",
+            "\t\t\tarray(",
+            "\t\t\t\tarray(",
+            "\t\t\t\t\t'param' => 'taxonomy',",
+            "\t\t\t\t\t'operator' => '==',",
+            "\t\t\t\t\t'value' => '${3:category}',",
+            "\t\t\t\t),",
+            "\t\t\t),",
+            "\t\t),",
+            "\t));",
+            "});"
+        ],
+        "description": "Register field group for a taxonomy term edit screen"
+    },
+    "ACF Register: Group User": {
+        "prefix": "acf:register:group_user",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_local_field_group(array(",
+            "\t\t'key' => 'group_${1:key}',",
+            "\t\t'title' => '${2:Field Group Title}',",
+            "\t\t'fields' => array(",
+            "\t\t\t$0",
+            "\t\t),",
+            "\t\t'location' => array(",
+            "\t\t\tarray(",
+            "\t\t\t\tarray(",
+            "\t\t\t\t\t'param' => 'user_form',",
+            "\t\t\t\t\t'operator' => '==',",
+            "\t\t\t\t\t'value' => '${3|all,edit,register|}',",
+            "\t\t\t\t),",
+            "\t\t\t),",
+            "\t\t),",
+            "\t));",
+            "});"
+        ],
+        "description": "Register field group for user profile forms"
+    },
+    "ACF Register: Field": {
+        "prefix": "acf:register:field",
+        "body": [
+            "acf_add_local_field(array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Field Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => '${4|text,textarea,number,image,file,wysiwyg,select,true_false,repeater,flexible_content,group|}',",
+            "\t'parent' => 'group_${5:parent_key}',",
+            "));",
+            "$0"
+        ],
+        "description": "Add an individual field to an existing field group"
+    },
+    "ACF Register: Remove": {
+        "prefix": "acf:register:remove",
+        "body": [
+            "acf_remove_local_field_group('group_${1:key}');",
+            "$0"
+        ],
+        "description": "Remove a registered field group by key"
+    },
+    "ACF Field: Text": {
+        "prefix": "acf:field:text",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'text',",
+            "\t'default_value' => '${4:}',",
+            "\t'placeholder' => '${5:}',",
+            "\t'maxlength' => '${6:}',",
+            "\t'prepend' => '${7:}',",
+            "\t'append' => '${8:}',",
+            "),$0"
+        ],
+        "description": "Text field type registration array"
+    },
+    "ACF Field: Textarea": {
+        "prefix": "acf:field:textarea",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'textarea',",
+            "\t'default_value' => '${4:}',",
+            "\t'placeholder' => '${5:}',",
+            "\t'rows' => ${6:4},",
+            "\t'new_lines' => '${7|wpautop,br|}',",
+            "\t'maxlength' => '${8:}',",
+            "),$0"
+        ],
+        "description": "Textarea field type registration array"
+    },
+    "ACF Field: Number": {
+        "prefix": "acf:field:number",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'number',",
+            "\t'default_value' => '${4:}',",
+            "\t'min' => '${5:}',",
+            "\t'max' => '${6:}',",
+            "\t'step' => '${7:}',",
+            "\t'prepend' => '${8:}',",
+            "\t'append' => '${9:}',",
+            "),$0"
+        ],
+        "description": "Number field type registration array"
+    },
+    "ACF Field: Range": {
+        "prefix": "acf:field:range",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'range',",
+            "\t'default_value' => ${4:50},",
+            "\t'min' => ${5:0},",
+            "\t'max' => ${6:100},",
+            "\t'step' => ${7:1},",
+            "),$0"
+        ],
+        "description": "Range slider field type registration array"
+    },
+    "ACF Field: Email": {
+        "prefix": "acf:field:email",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'email',",
+            "\t'default_value' => '${4:}',",
+            "\t'placeholder' => '${5:}',",
+            "),$0"
+        ],
+        "description": "Email field type registration array"
+    },
+    "ACF Field: Url": {
+        "prefix": "acf:field:url",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'url',",
+            "\t'default_value' => '${4:}',",
+            "\t'placeholder' => '${5:}',",
+            "),$0"
+        ],
+        "description": "URL field type registration array"
+    },
+    "ACF Field: Password": {
+        "prefix": "acf:field:password",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'password',",
+            "\t'placeholder' => '${4:}',",
+            "),$0"
+        ],
+        "description": "Password field type registration array"
+    },
+    "ACF Field: Image": {
+        "prefix": "acf:field:image",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'image',",
+            "\t'return_format' => '${4|array,url,id|}',",
+            "\t'preview_size' => '${5:medium}',",
+            "\t'library' => '${6|all,uploadedTo|}',",
+            "),$0"
+        ],
+        "description": "Image field type registration array"
+    },
+    "ACF Field: File": {
+        "prefix": "acf:field:file",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'file',",
+            "\t'return_format' => '${4|array,url,id|}',",
+            "\t'library' => '${5|all,uploadedTo|}',",
+            "),$0"
+        ],
+        "description": "File field type registration array"
+    },
+    "ACF Field: Wysiwyg": {
+        "prefix": "acf:field:wysiwyg",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'wysiwyg',",
+            "\t'tabs' => '${4|all,visual,text|}',",
+            "\t'toolbar' => '${5|full,basic|}',",
+            "\t'media_upload' => ${6:1},",
+            "),$0"
+        ],
+        "description": "WYSIWYG editor field type registration array"
+    },
+    "ACF Field: Oembed": {
+        "prefix": "acf:field:oembed",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'oembed',",
+            "),$0"
+        ],
+        "description": "oEmbed field type registration array"
+    },
+    "ACF Field: Gallery": {
+        "prefix": "acf:field:gallery",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'gallery',",
+            "\t'return_format' => '${4|array,url,id|}',",
+            "\t'preview_size' => '${5:medium}',",
+            "\t'library' => '${6|all,uploadedTo|}',",
+            "\t'insert' => '${7|append,prepend|}',",
+            "),$0"
+        ],
+        "description": "Gallery field type registration array"
+    },
+    "ACF Field: Select": {
+        "prefix": "acf:field:select",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'select',",
+            "\t'choices' => array(",
+            "\t\t'${4:value}' => '${5:Label}',",
+            "\t),",
+            "\t'default_value' => '${6:}',",
+            "\t'allow_null' => ${7:0},",
+            "\t'multiple' => ${8:0},",
+            "\t'ui' => ${9:1},",
+            "\t'return_format' => '${10|value,label,array|}',",
+            "),$0"
+        ],
+        "description": "Select dropdown field type registration array"
+    },
+    "ACF Field: Checkbox": {
+        "prefix": "acf:field:checkbox",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'checkbox',",
+            "\t'choices' => array(",
+            "\t\t'${4:value}' => '${5:Label}',",
+            "\t),",
+            "\t'layout' => '${6|vertical,horizontal|}',",
+            "\t'toggle' => ${7:0},",
+            "\t'return_format' => '${8|value,label,array|}',",
+            "),$0"
+        ],
+        "description": "Checkbox field type registration array"
+    },
+    "ACF Field: Radio": {
+        "prefix": "acf:field:radio",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'radio',",
+            "\t'choices' => array(",
+            "\t\t'${4:value}' => '${5:Label}',",
+            "\t),",
+            "\t'layout' => '${6|vertical,horizontal|}',",
+            "\t'return_format' => '${7|value,label,array|}',",
+            "),$0"
+        ],
+        "description": "Radio button field type registration array"
+    },
+    "ACF Field: Button Group": {
+        "prefix": "acf:field:button_group",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'button_group',",
+            "\t'choices' => array(",
+            "\t\t'${4:value}' => '${5:Label}',",
+            "\t),",
+            "\t'layout' => '${6|horizontal,vertical|}',",
+            "\t'return_format' => '${7|value,label,array|}',",
+            "),$0"
+        ],
+        "description": "Button group field type registration array"
+    },
+    "ACF Field: True False": {
+        "prefix": "acf:field:true_false",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'true_false',",
+            "\t'default_value' => ${4:0},",
+            "\t'message' => '${5:}',",
+            "\t'ui' => ${6:1},",
+            "),$0"
+        ],
+        "description": "True/False toggle field type registration array"
+    },
+    "ACF Field: Link": {
+        "prefix": "acf:field:link",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'link',",
+            "\t'return_format' => '${4|array,url|}',",
+            "),$0"
+        ],
+        "description": "Link field type registration array"
+    },
+    "ACF Field: Post Object": {
+        "prefix": "acf:field:post_object",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'post_object',",
+            "\t'post_type' => array('${4:post}'),",
+            "\t'allow_null' => ${5:0},",
+            "\t'multiple' => ${6:0},",
+            "\t'return_format' => '${7|object,id|}',",
+            "\t'ui' => 1,",
+            "),$0"
+        ],
+        "description": "Post Object field type registration array"
+    },
+    "ACF Field: Page Link": {
+        "prefix": "acf:field:page_link",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'page_link',",
+            "\t'post_type' => array('${4:page}'),",
+            "\t'allow_null' => ${5:0},",
+            "\t'multiple' => ${6:0},",
+            "),$0"
+        ],
+        "description": "Page Link field type registration array"
+    },
+    "ACF Field: Relationship": {
+        "prefix": "acf:field:relationship",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'relationship',",
+            "\t'post_type' => array('${4:post}'),",
+            "\t'filters' => array('search', 'post_type', 'taxonomy'),",
+            "\t'min' => ${5:0},",
+            "\t'max' => ${6:0},",
+            "\t'return_format' => '${7|object,id|}',",
+            "),$0"
+        ],
+        "description": "Relationship field type registration array"
+    },
+    "ACF Field: Taxonomy": {
+        "prefix": "acf:field:taxonomy",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'taxonomy',",
+            "\t'taxonomy' => '${4:category}',",
+            "\t'field_type' => '${5|checkbox,multi_select,radio,select|}',",
+            "\t'return_format' => '${6|id,object|}',",
+            "\t'add_term' => ${7:1},",
+            "\t'save_terms' => ${8:0},",
+            "\t'load_terms' => ${9:0},",
+            "),$0"
+        ],
+        "description": "Taxonomy field type registration array"
+    },
+    "ACF Field: User": {
+        "prefix": "acf:field:user",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'user',",
+            "\t'role' => array(),",
+            "\t'allow_null' => ${4:0},",
+            "\t'multiple' => ${5:0},",
+            "\t'return_format' => '${6|array,object,id|}',",
+            "),$0"
+        ],
+        "description": "User field type registration array"
+    },
+    "ACF Field: Google Map": {
+        "prefix": "acf:field:google_map",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'google_map',",
+            "\t'center_lat' => '${4:}',",
+            "\t'center_lng' => '${5:}',",
+            "\t'zoom' => '${6:}',",
+            "\t'height' => '${7:}',",
+            "),$0"
+        ],
+        "description": "Google Map field type registration array"
+    },
+    "ACF Field: Date Picker": {
+        "prefix": "acf:field:date_picker",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'date_picker',",
+            "\t'display_format' => '${4:d/m/Y}',",
+            "\t'return_format' => '${5:d/m/Y}',",
+            "\t'first_day' => ${6:1},",
+            "),$0"
+        ],
+        "description": "Date Picker field type registration array"
+    },
+    "ACF Field: Date Time Picker": {
+        "prefix": "acf:field:date_time_picker",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'date_time_picker',",
+            "\t'display_format' => '${4:d/m/Y g:i a}',",
+            "\t'return_format' => '${5:d/m/Y g:i a}',",
+            "\t'first_day' => ${6:1},",
+            "),$0"
+        ],
+        "description": "Date Time Picker field type registration array"
+    },
+    "ACF Field: Time Picker": {
+        "prefix": "acf:field:time_picker",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'time_picker',",
+            "\t'display_format' => '${4:g:i a}',",
+            "\t'return_format' => '${5:g:i a}',",
+            "),$0"
+        ],
+        "description": "Time Picker field type registration array"
+    },
+    "ACF Field: Color Picker": {
+        "prefix": "acf:field:color_picker",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'color_picker',",
+            "\t'default_value' => '${4:}',",
+            "\t'enable_opacity' => ${5:0},",
+            "),$0"
+        ],
+        "description": "Color Picker field type registration array"
+    },
+    "ACF Field: Repeater": {
+        "prefix": "acf:field:repeater",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'repeater',",
+            "\t'layout' => '${4|table,block,row|}',",
+            "\t'button_label' => '${5:Add Row}',",
+            "\t'min' => ${6:0},",
+            "\t'max' => ${7:0},",
+            "\t'sub_fields' => array(",
+            "\t\t$0",
+            "\t),",
+            "),"
+        ],
+        "description": "Repeater field type registration array (PRO)"
+    },
+    "ACF Field: Flexible Content": {
+        "prefix": "acf:field:flexible_content",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'flexible_content',",
+            "\t'button_label' => '${4:Add Layout}',",
+            "\t'layouts' => array(",
+            "\t\tarray(",
+            "\t\t\t'key' => 'layout_${5:key}',",
+            "\t\t\t'name' => '${6:layout_name}',",
+            "\t\t\t'label' => '${7:Layout Label}',",
+            "\t\t\t'display' => '${8|block,table,row|}',",
+            "\t\t\t'sub_fields' => array(",
+            "\t\t\t\t$0",
+            "\t\t\t),",
+            "\t\t),",
+            "\t),",
+            "),"
+        ],
+        "description": "Flexible Content field type registration array (PRO)"
+    },
+    "ACF Field: Group": {
+        "prefix": "acf:field:group",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'group',",
+            "\t'layout' => '${4|block,table,row|}',",
+            "\t'sub_fields' => array(",
+            "\t\t$0",
+            "\t),",
+            "),"
+        ],
+        "description": "Group field type registration array (contains sub_fields)"
+    },
+    "ACF Field: Clone": {
+        "prefix": "acf:field:clone",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Label}',",
+            "\t'name' => '${3:field_name}',",
+            "\t'type' => 'clone',",
+            "\t'clone' => array('${4:group_or_field_key}'),",
+            "\t'display' => '${5|seamless,group|}',",
+            "\t'layout' => '${6|block,table,row|}',",
+            "\t'prefix_label' => ${7:0},",
+            "\t'prefix_name' => ${8:0},",
+            "),$0"
+        ],
+        "description": "Clone field type registration array (clones fields from other groups)"
+    },
+    "ACF Field: Tab": {
+        "prefix": "acf:field:tab",
+        "body": [
+            "array(",
+            "\t'key' => 'field_${1:key}',",
+            "\t'label' => '${2:Tab Label}',",
+            "\t'type' => 'tab',",
+            "\t'placement' => '${3|top,left|}',",
+            "\t'endpoint' => ${4:0},",
+            "),$0"
+        ],
+        "description": "Tab layout field (organizes fields into tabs in the admin)"
+    },
+    "ACF Block: Register": {
+        "prefix": "acf:block:register",
+        "body": [
+            "add_action('init', function() {",
+            "\tregister_block_type(__DIR__ . '/blocks/${1:block-name}');",
+            "});",
+            "$0"
+        ],
+        "description": "Register ACF block from block.json directory (modern method)"
+    },
+    "ACF Block: Template": {
+        "prefix": "acf:block:template",
+        "body": [
+            "/**",
+            " * Block: ${1:Block Name}",
+            " *",
+            " * @var array \\$block Block settings",
+            " * @var string \\$content InnerBlocks content",
+            " * @var bool \\$is_preview True in editor preview",
+            " * @var int \\$post_id Current post ID",
+            " */",
+            "",
+            "\\$${2:field} = get_field('${3:field_name}');",
+            "\\$class_name = 'acf-block-${4:block-name}';",
+            "if (!empty(\\$block['className'])) {",
+            "\t\\$class_name .= ' ' . \\$block['className'];",
+            "}",
+            "?>",
+            "<div class=\"<?php echo esc_attr(\\$class_name); ?>\">",
+            "\t<?php if (\\$${2:field}) : ?>",
+            "\t\t<p><?php echo esc_html(\\$${2:field}); ?></p>",
+            "\t<?php endif; ?>",
+            "\t$0",
+            "</div>"
+        ],
+        "description": "ACF block render template with all available variables"
+    },
+    "ACF Block: Callback": {
+        "prefix": "acf:block:callback",
+        "body": [
+            "function ${1:render_block_callback}(\\$block, \\$content, \\$is_preview, \\$post_id, \\$wp_block, \\$context) {",
+            "\t\\$${2:field} = get_field('${3:field_name}');",
+            "\techo '<div class=\"acf-block\">';",
+            "\tif (\\$${2:field}) {",
+            "\t\techo esc_html(\\$${2:field});",
+            "\t}",
+            "\techo '</div>';",
+            "\t$0",
+            "}",
+            ""
+        ],
+        "description": "ACF block render callback function with full 6-parameter signature"
+    },
+    "ACF Block: Legacy": {
+        "prefix": "acf:block:legacy",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_register_block_type(array(",
+            "\t\t'name' => '${1:block-name}',",
+            "\t\t'title' => __('${2:Block Title}'),",
+            "\t\t'description' => __('${3:A custom block.}'),",
+            "\t\t'category' => '${4|formatting,common,layout,widgets,embed|}',",
+            "\t\t'icon' => '${5:admin-star}',",
+            "\t\t'keywords' => array('${6:keyword}'),",
+            "\t\t'mode' => '${7|preview,edit,auto|}',",
+            "\t\t'render_template' => '${8:template-parts/blocks/block.php}',",
+            "\t\t'supports' => array(",
+            "\t\t\t'align' => true,",
+            "\t\t\t'mode' => true,",
+            "\t\t\t'multiple' => true,",
+            "\t\t\t'jsx' => false,",
+            "\t\t),",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Register ACF block using legacy acf_register_block_type (pre-6.0)"
+    },
+    "ACF Block: InnerBlocks": {
+        "prefix": "acf:block:inner",
+        "body": [
+            "<?php",
+            "/**",
+            " * Block: ${1:Block Name} with InnerBlocks",
+            " */",
+            "\\$allowed_blocks = array('core/heading', 'core/paragraph', 'core/image');",
+            "?>",
+            "<div class=\"acf-block-${2:name}\">",
+            "\t<div class=\"acf-block__content\">",
+            "\t\t<?php echo get_field('${3:field_name}'); ?>",
+            "\t</div>",
+            "\t<div class=\"acf-block__inner\">",
+            "\t\t<InnerBlocks allowedBlocks=\"<?php echo esc_attr(wp_json_encode(\\$allowed_blocks)); ?>\" />",
+            "\t</div>",
+            "\t$0",
+            "</div>"
+        ],
+        "description": "ACF block template with InnerBlocks support (requires jsx: true)"
+    },
+    "ACF Block: Preview": {
+        "prefix": "acf:block:preview",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_register_block_type(array(",
+            "\t\t'name' => '${1:block-name}',",
+            "\t\t'title' => __('${2:Block Title}'),",
+            "\t\t'category' => '${3|formatting,common,layout|}',",
+            "\t\t'icon' => '${4:admin-star}',",
+            "\t\t'mode' => 'preview',",
+            "\t\t'render_template' => '${5:template-parts/blocks/block.php}',",
+            "\t\t'example' => array(",
+            "\t\t\t'attributes' => array(",
+            "\t\t\t\t'mode' => 'preview',",
+            "\t\t\t\t'data' => array(",
+            "\t\t\t\t\t'${6:field_name}' => '${7:Preview content}',",
+            "\t\t\t\t),",
+            "\t\t\t),",
+            "\t\t),",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Register ACF block with example/preview data for the block inserter"
+    },
+    "ACF Block: Styles": {
+        "prefix": "acf:block:styles",
+        "body": [
+            "'styles' => array(",
+            "\tarray(",
+            "\t\t'name' => '${1:default}',",
+            "\t\t'label' => __('${2:Default}'),",
+            "\t\t'isDefault' => true,",
+            "\t),",
+            "\tarray(",
+            "\t\t'name' => '${3:alternate}',",
+            "\t\t'label' => __('${4:Alternate}'),",
+            "\t),",
+            "),$0"
+        ],
+        "description": "Block style variations array for ACF block registration"
+    },
+    "ACF Block: Context": {
+        "prefix": "acf:block:context",
+        "body": [
+            "// In block.json or registration array:",
+            "// Parent block provides context:",
+            "'providesContext' => array(",
+            "\t'${1:my-plugin/context-key}' => '${2:field_name}',",
+            "),",
+            "",
+            "// Child block uses context:",
+            "'usesContext' => array('${1:my-plugin/context-key}'),",
+            "// Access in template: \\$context['${1:my-plugin/context-key}']",
+            "$0"
+        ],
+        "description": "ACF block context passing between parent and child blocks"
+    },
+    "ACF Options: Page": {
+        "prefix": "acf:options:page",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_options_page(array(",
+            "\t\t'page_title' => '${1:Theme Settings}',",
+            "\t\t'menu_title' => '${2:Theme Settings}',",
+            "\t\t'menu_slug' => '${3:theme-settings}',",
+            "\t\t'capability' => '${4|edit_posts,manage_options,edit_theme_options,activate_plugins|}',",
+            "\t\t'redirect' => ${5:true},",
+            "\t\t'icon_url' => '${6:dashicons-admin-generic}',",
+            "\t\t'position' => ${7:60},",
+            "\t\t'autoload' => ${8:false},",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Create an ACF options page with full configuration"
+    },
+    "ACF Options: Sub Page": {
+        "prefix": "acf:options:sub_page",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_options_sub_page(array(",
+            "\t\t'page_title' => '${1:Sub Page Title}',",
+            "\t\t'menu_title' => '${2:Sub Page}',",
+            "\t\t'parent_slug' => '${3:theme-settings}',",
+            "\t\t'capability' => '${4|edit_posts,manage_options|}',",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Create an ACF options sub-page under a parent options page"
+    },
+    "ACF Options: Get": {
+        "prefix": "acf:options:get",
+        "body": [
+            "\\$${1:value} = get_field('${2:field_name}', 'option');",
+            "$0"
+        ],
+        "description": "Get field value from an ACF options page"
+    },
+    "ACF Options: Multiple": {
+        "prefix": "acf:options:multiple",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_options_page(array(",
+            "\t\t'page_title' => '${1:Theme Settings}',",
+            "\t\t'menu_title' => '${1:Theme Settings}',",
+            "\t\t'menu_slug' => '${2:theme-settings}',",
+            "\t\t'redirect' => true,",
+            "\t));",
+            "",
+            "\tacf_add_options_sub_page(array(",
+            "\t\t'page_title' => '${3:Header Settings}',",
+            "\t\t'menu_title' => '${3:Header Settings}',",
+            "\t\t'parent_slug' => '${2:theme-settings}',",
+            "\t));",
+            "",
+            "\tacf_add_options_sub_page(array(",
+            "\t\t'page_title' => '${4:Footer Settings}',",
+            "\t\t'menu_title' => '${4:Footer Settings}',",
+            "\t\t'parent_slug' => '${2:theme-settings}',",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Options page with multiple sub-pages scaffold"
+    },
+    "ACF Options: Icon": {
+        "prefix": "acf:options:icon",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_options_page(array(",
+            "\t\t'page_title' => '${1:Theme Settings}',",
+            "\t\t'menu_title' => '${2:Theme Settings}',",
+            "\t\t'menu_slug' => '${3:theme-settings}',",
+            "\t\t'icon_url' => '${4:dashicons-admin-customizer}',",
+            "\t\t'position' => ${5:2},",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Options page with custom dashicon and menu position"
+    },
+    "ACF Options: REST": {
+        "prefix": "acf:options:rest",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_add_options_page(array(",
+            "\t\t'page_title' => '${1:API Settings}',",
+            "\t\t'menu_title' => '${2:API Settings}',",
+            "\t\t'menu_slug' => '${3:api-settings}',",
+            "\t\t'show_in_rest' => true,",
+            "\t));",
+            "});",
+            "$0"
+        ],
+        "description": "Options page with REST API access (ACF 6.2+)"
+    },
+    "ACF Form: Display": {
+        "prefix": "acf:form:display",
+        "body": [
+            "acf_form(array(",
+            "\t'post_id' => ${1:false},",
+            "\t'field_groups' => array('${2:group_key}'),",
+            "\t'submit_value' => '${3:Update}',",
+            "\t'updated_message' => '${4:Post updated.}',",
+            "\t'label_placement' => '${5|top,left|}',",
+            "\t'uploader' => '${6|wp,basic|}',",
+            "\t'return' => '${7:%post_url%}',",
+            "));",
+            "$0"
+        ],
+        "description": "Display ACF front-end form with full configuration"
+    },
+    "ACF Form: New Post": {
+        "prefix": "acf:form:new_post",
+        "body": [
+            "acf_form(array(",
+            "\t'post_id' => 'new_post',",
+            "\t'new_post' => array(",
+            "\t\t'post_type' => '${1:post}',",
+            "\t\t'post_status' => '${2|publish,draft,pending|}',",
+            "\t),",
+            "\t'post_title' => true,",
+            "\t'post_content' => ${3:false},",
+            "\t'field_groups' => array('${4:group_key}'),",
+            "\t'submit_value' => '${5:Create}',",
+            "\t'return' => '${6:%post_url%}',",
+            "));",
+            "$0"
+        ],
+        "description": "Front-end form to create a new post with ACF fields"
+    },
+    "ACF Form: Edit": {
+        "prefix": "acf:form:edit",
+        "body": [
+            "acf_form(array(",
+            "\t'post_id' => ${1:\\$post_id},",
+            "\t'field_groups' => array('${2:group_key}'),",
+            "\t'submit_value' => '${3:Update}',",
+            "\t'return' => '${4:%post_url%}',",
+            "));",
+            "$0"
+        ],
+        "description": "Front-end form to edit an existing post's ACF fields"
+    },
+    "ACF Form: Register": {
+        "prefix": "acf:form:register",
+        "body": [
+            "add_action('acf/init', function() {",
+            "\tacf_register_form(array(",
+            "\t\t'id' => '${1:form-id}',",
+            "\t\t'post_id' => 'new_post',",
+            "\t\t'new_post' => array(",
+            "\t\t\t'post_type' => '${2:post}',",
+            "\t\t\t'post_status' => '${3|publish,draft|}',",
+            "\t\t),",
+            "\t\t'post_title' => true,",
+            "\t\t'submit_value' => '${4:Create}',",
+            "\t\t'return' => '${5:%post_url%}',",
+            "\t));",
+            "});",
+            "// Usage: acf_form('${1:form-id}');",
+            "$0"
+        ],
+        "description": "Register a reusable ACF front-end form"
+    },
+    "ACF Form: Head": {
+        "prefix": "acf:form:head",
+        "body": [
+            "<?php acf_form_head(); ?>",
+            "<?php get_header(); ?>",
+            "",
+            "<div class=\"acf-form-wrapper\">",
+            "\t<?php acf_form(); ?>",
+            "</div>",
+            "",
+            "<?php get_footer(); ?>",
+            "$0"
+        ],
+        "description": "Full page template setup with acf_form_head() before get_header()"
+    },
+    "ACF Action: Init": {
+        "prefix": "acf:action:init",
+        "body": [
+            "add_action('acf/init', '${1:my_acf_init}');",
+            "function ${1:my_acf_init}() {",
+            "\t$0",
+            "}"
+        ],
+        "description": "ACF init hook — register blocks, options pages, forms here"
+    },
+    "ACF Action: Save Post": {
+        "prefix": "acf:action:save_post",
+        "body": [
+            "add_action('acf/save_post', '${1:my_acf_save}', 20);",
+            "function ${1:my_acf_save}(\\$post_id) {",
+            "\t\\$${2:value} = get_field('${3:field_name}', \\$post_id);",
+            "\t$0",
+            "}"
+        ],
+        "description": "ACF save_post hook (priority 20 = after save, access saved values)"
+    },
+    "ACF Action: Save Post Before": {
+        "prefix": "acf:action:save_post_before",
+        "body": [
+            "add_action('acf/save_post', '${1:my_acf_before_save}', 5);",
+            "function ${1:my_acf_before_save}(\\$post_id) {",
+            "\t// Access submitted values before save",
+            "\t\\$fields = \\$_POST['acf'] ?? array();",
+            "\t$0",
+            "}"
+        ],
+        "description": "ACF save_post hook (priority 5 = before save, access $_POST data)"
+    },
+    "ACF Action: Render Field": {
+        "prefix": "acf:action:render_field",
+        "body": [
+            "// Variants: acf/render_field/type={type}, /name={name}, /key={key}",
+            "add_action('acf/render_field/name=${1:field_name}', '${2:my_render_field}');",
+            "function ${2:my_render_field}(\\$field) {",
+            "\techo '<div class=\"custom-field-wrapper\">';",
+            "\t$0",
+            "\techo '</div>';",
+            "}"
+        ],
+        "description": "Render custom HTML when a field is displayed (supports type/name/key modifiers)"
+    },
+    "ACF Action: Render Field Settings": {
+        "prefix": "acf:action:render_field_settings",
+        "body": [
+            "add_action('acf/render_field_settings/type=${1:text}', '${2:my_field_settings}');",
+            "function ${2:my_field_settings}(\\$field) {",
+            "\tacf_render_field_setting(\\$field, array(",
+            "\t\t'label' => '${3:Custom Setting}',",
+            "\t\t'name' => '${4:custom_setting}',",
+            "\t\t'type' => 'true_false',",
+            "\t));",
+            "\t$0",
+            "}"
+        ],
+        "description": "Add custom settings to a field type's settings panel"
+    },
+    "ACF Action: Input Enqueue": {
+        "prefix": "acf:action:input_enqueue",
+        "body": [
+            "add_action('acf/input/admin_enqueue_scripts', '${1:my_acf_enqueue}');",
+            "function ${1:my_acf_enqueue}() {",
+            "\twp_enqueue_script('${2:my-acf-script}', ${3:get_template_directory_uri() . '/js/acf.js'}, array('acf-input'), '${4:1.0.0}', true);",
+            "\twp_enqueue_style('${5:my-acf-style}', ${6:get_template_directory_uri() . '/css/acf.css'}, array('acf-input'), '${4:1.0.0}');",
+            "\t$0",
+            "}"
+        ],
+        "description": "Enqueue custom scripts and styles on ACF input pages"
+    },
+    "ACF Action: Input Head": {
+        "prefix": "acf:action:input_head",
+        "body": [
+            "add_action('acf/input/admin_head', '${1:my_acf_head}');",
+            "function ${1:my_acf_head}() {",
+            "\techo '<style>${2:/* ACF admin styles */}</style>';",
+            "\t$0",
+            "}"
+        ],
+        "description": "Output in admin head on ACF input pages"
+    },
+    "ACF Action: Input Footer": {
+        "prefix": "acf:action:input_footer",
+        "body": [
+            "add_action('acf/input/admin_footer', '${1:my_acf_footer}');",
+            "function ${1:my_acf_footer}() {",
+            "\techo '<script>${2:/* ACF admin scripts */}</script>';",
+            "\t$0",
+            "}"
+        ],
+        "description": "Output in admin footer on ACF input pages"
+    },
+    "ACF Action: Input Form Data": {
+        "prefix": "acf:action:input_form_data",
+        "body": [
+            "add_action('acf/input/form_data', '${1:my_form_data}');",
+            "function ${1:my_form_data}(\\$args) {",
+            "\techo '<input type=\"hidden\" name=\"${2:custom_nonce}\" value=\"' . wp_create_nonce('${3:custom_action}') . '\" />';",
+            "\t$0",
+            "}"
+        ],
+        "description": "Add hidden inputs after ACF form data in admin"
+    },
+    "ACF Action: Field Group Enqueue": {
+        "prefix": "acf:action:field_group_enqueue",
+        "body": [
+            "add_action('acf/field_group/admin_enqueue_scripts', '${1:my_field_group_scripts}');",
+            "function ${1:my_field_group_scripts}() {",
+            "\twp_enqueue_script('${2:my-field-group-script}', ${3:get_template_directory_uri() . '/js/field-group.js'});",
+            "\t$0",
+            "}"
+        ],
+        "description": "Enqueue scripts on ACF field group admin pages"
+    },
+    "ACF Action: Validate Save": {
+        "prefix": "acf:action:validate_save",
+        "body": [
+            "add_action('acf/validate_save_post', '${1:my_validate_save}');",
+            "function ${1:my_validate_save}() {",
+            "\t\\$${2:value} = \\$_POST['acf']['${3:field_key}'] ?? '';",
+            "\tif (empty(\\$${2:value})) {",
+            "\t\tacf_add_validation_error('${3:field_key}', '${4:This field is required.}');",
+            "\t}",
+            "\t$0",
+            "}"
+        ],
+        "description": "Validate ACF form data before saving"
+    },
+    "ACF Action: Options Save": {
+        "prefix": "acf:action:options_save",
+        "body": [
+            "add_action('acf/options_page/save', '${1:my_options_save}', 10, 2);",
+            "function ${1:my_options_save}(\\$post_id, \\$menu_slug) {",
+            "\tif (\\$menu_slug !== '${2:theme-settings}') return;",
+            "\t\\$${3:value} = get_field('${4:field_name}', \\$post_id);",
+            "\t$0",
+            "}"
+        ],
+        "description": "Hook into ACF options page save with menu slug check"
+    },
+    "ACF Filter: Load Value": {
+        "prefix": "acf:filter:load_value",
+        "body": [
+            "// Variants: acf/load_value/type={type}, /name={name}, /key={key}",
+            "add_filter('acf/load_value/name=${1:field_name}', '${2:my_load_value}', 10, 3);",
+            "function ${2:my_load_value}(\\$value, \\$post_id, \\$field) {",
+            "\t$0",
+            "\treturn \\$value;",
+            "}"
+        ],
+        "description": "Filter field value when loaded from database (supports type/name/key modifiers)"
+    },
+    "ACF Filter: Load Value Type": {
+        "prefix": "acf:filter:load_value_type",
+        "body": [
+            "add_filter('acf/load_value/type=${1:text}', '${2:my_load_value_type}', 10, 3);",
+            "function ${2:my_load_value_type}(\\$value, \\$post_id, \\$field) {",
+            "\t$0",
+            "\treturn \\$value;",
+            "}"
+        ],
+        "description": "Filter loaded value for all fields of a specific type"
+    },
+    "ACF Filter: Load Value Name": {
+        "prefix": "acf:filter:load_value_name",
+        "body": [
+            "add_filter('acf/load_value/name=${1:field_name}', '${2:my_load_value_name}', 10, 3);",
+            "function ${2:my_load_value_name}(\\$value, \\$post_id, \\$field) {",
+            "\t$0",
+            "\treturn \\$value;",
+            "}"
+        ],
+        "description": "Filter loaded value for a specific field by name"
+    },
+    "ACF Filter: Update Value": {
+        "prefix": "acf:filter:update_value",
+        "body": [
+            "add_filter('acf/update_value/name=${1:field_name}', '${2:my_update_value}', 10, 3);",
+            "function ${2:my_update_value}(\\$value, \\$post_id, \\$field) {",
+            "\t$0",
+            "\treturn \\$value;",
+            "}"
+        ],
+        "description": "Filter field value before saving to database"
+    },
+    "ACF Filter: Update Value Type": {
+        "prefix": "acf:filter:update_value_type",
+        "body": [
+            "add_filter('acf/update_value/type=${1:text}', '${2:my_update_value_type}', 10, 3);",
+            "function ${2:my_update_value_type}(\\$value, \\$post_id, \\$field) {",
+            "\t$0",
+            "\treturn \\$value;",
+            "}"
+        ],
+        "description": "Filter value before save for all fields of a specific type"
+    },
+    "ACF Filter: Format Value": {
+        "prefix": "acf:filter:format_value",
+        "body": [
+            "add_filter('acf/format_value/name=${1:field_name}', '${2:my_format_value}', 10, 3);",
+            "function ${2:my_format_value}(\\$value, \\$post_id, \\$field) {",
+            "\t$0",
+            "\treturn \\$value;",
+            "}"
+        ],
+        "description": "Filter field value after formatting for template use"
+    },
+    "ACF Filter: Format Value Type": {
+        "prefix": "acf:filter:format_value_type",
+        "body": [
+            "add_filter('acf/format_value/type=${1:text}', '${2:my_format_value_type}', 10, 3);",
+            "function ${2:my_format_value_type}(\\$value, \\$post_id, \\$field) {",
+            "\t$0",
+            "\treturn \\$value;",
+            "}"
+        ],
+        "description": "Filter formatted value for all fields of a specific type"
+    },
+    "ACF Filter: Validate Value": {
+        "prefix": "acf:filter:validate_value",
+        "body": [
+            "add_filter('acf/validate_value/name=${1:field_name}', '${2:my_validate}', 10, 4);",
+            "function ${2:my_validate}(\\$valid, \\$value, \\$field, \\$input_name) {",
+            "\tif (\\$valid !== true) return \\$valid;",
+            "\tif (strlen(\\$value) < ${3:5}) {",
+            "\t\treturn __('${4:Must be at least 5 characters.}');",
+            "\t}",
+            "\treturn \\$valid;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Custom field validation — return error string to reject, true to accept"
+    },
+    "ACF Filter: Validate Value Name": {
+        "prefix": "acf:filter:validate_value_name",
+        "body": [
+            "add_filter('acf/validate_value/name=${1:field_name}', '${2:validate_field}', 10, 4);",
+            "function ${2:validate_field}(\\$valid, \\$value, \\$field, \\$input_name) {",
+            "\tif (\\$valid !== true) return \\$valid;",
+            "\t$0",
+            "\treturn \\$valid;",
+            "}"
+        ],
+        "description": "Validate a specific field by name"
+    },
+    "ACF Filter: Load Field": {
+        "prefix": "acf:filter:load_field",
+        "body": [
+            "add_filter('acf/load_field/name=${1:field_name}', '${2:my_load_field}');",
+            "function ${2:my_load_field}(\\$field) {",
+            "\t\\$field['choices'] = array();",
+            "\t\\$posts = get_posts(array('post_type' => '${3:page}', 'numberposts' => -1));",
+            "\tforeach (\\$posts as \\$post) {",
+            "\t\t\\$field['choices'][\\$post->ID] = \\$post->post_title;",
+            "\t}",
+            "\treturn \\$field;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Modify field settings before rendering (dynamic choices pattern)"
+    },
+    "ACF Filter: Load Field Name": {
+        "prefix": "acf:filter:load_field_name",
+        "body": [
+            "add_filter('acf/load_field/name=${1:field_name}', '${2:my_modify_field}');",
+            "function ${2:my_modify_field}(\\$field) {",
+            "\t$0",
+            "\treturn \\$field;",
+            "}"
+        ],
+        "description": "Modify a specific field's settings by name before rendering"
+    },
+    "ACF Filter: Prepare Field": {
+        "prefix": "acf:filter:prepare_field",
+        "body": [
+            "add_filter('acf/prepare_field/name=${1:field_name}', '${2:my_prepare_field}');",
+            "function ${2:my_prepare_field}(\\$field) {",
+            "\t\\$field['wrapper']['class'] .= ' ${3:my-custom-class}';",
+            "\t$0",
+            "\treturn \\$field;",
+            "}"
+        ],
+        "description": "Modify field before final HTML rendering (CSS class injection, return false to hide)"
+    },
+    "ACF Filter: Update Field": {
+        "prefix": "acf:filter:update_field",
+        "body": [
+            "add_filter('acf/update_field/name=${1:field_name}', '${2:my_update_field}');",
+            "function ${2:my_update_field}(\\$field) {",
+            "\t$0",
+            "\treturn \\$field;",
+            "}"
+        ],
+        "description": "Modify field settings before saving to database"
+    },
+    "ACF Filter: Pre Save Post": {
+        "prefix": "acf:filter:pre_save_post",
+        "body": [
+            "add_filter('acf/pre_save_post', '${1:my_pre_save}', 10, 2);",
+            "function ${1:my_pre_save}(\\$post_id, \\$form) {",
+            "\t$0",
+            "\treturn \\$post_id;",
+            "}"
+        ],
+        "description": "Modify post data before saving via acf_form front-end form"
+    },
+    "ACF Filter: Upload Prefilter": {
+        "prefix": "acf:filter:upload_prefilter",
+        "body": [
+            "// Variant: acf/upload_prefilter/name={name}",
+            "add_filter('acf/upload_prefilter/name=${1:field_name}', '${2:my_upload_prefilter}', 10, 3);",
+            "function ${2:my_upload_prefilter}(\\$errors, \\$file, \\$field) {",
+            "\tif (\\$file['size'] > ${3:2000000}) {",
+            "\t\t\\$errors[] = '${4:File size must be under 2MB.}';",
+            "\t}",
+            "\treturn \\$errors;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Validate/modify file before upload (file size, type restrictions)"
+    },
+    "ACF Query: Post Object": {
+        "prefix": "acf:query:post_object",
+        "body": [
+            "add_filter('acf/fields/post_object/query', '${1:my_post_object_query}', 10, 3);",
+            "function ${1:my_post_object_query}(\\$args, \\$field, \\$post_id) {",
+            "\t\\$args['post_status'] = '${2:publish}';",
+            "\t$0",
+            "\treturn \\$args;",
+            "}"
+        ],
+        "description": "Filter the WP_Query args for Post Object field"
+    },
+    "ACF Query: Post Object Result": {
+        "prefix": "acf:query:post_object_result",
+        "body": [
+            "add_filter('acf/fields/post_object/result', '${1:my_post_object_result}', 10, 4);",
+            "function ${1:my_post_object_result}(\\$text, \\$post, \\$field, \\$post_id) {",
+            "\t\\$text .= ' (${2:' . \\$post->post_type . '})';",
+            "\t$0",
+            "\treturn \\$text;",
+            "}"
+        ],
+        "description": "Filter the display text for Post Object field results"
+    },
+    "ACF Query: Relationship": {
+        "prefix": "acf:query:relationship",
+        "body": [
+            "add_filter('acf/fields/relationship/query', '${1:my_relationship_query}', 10, 3);",
+            "function ${1:my_relationship_query}(\\$args, \\$field, \\$post_id) {",
+            "\t\\$args['post_status'] = '${2:publish}';",
+            "\t$0",
+            "\treturn \\$args;",
+            "}"
+        ],
+        "description": "Filter the WP_Query args for Relationship field"
+    },
+    "ACF Query: Relationship Result": {
+        "prefix": "acf:query:relationship_result",
+        "body": [
+            "add_filter('acf/fields/relationship/result', '${1:my_relationship_result}', 10, 4);",
+            "function ${1:my_relationship_result}(\\$text, \\$post, \\$field, \\$post_id) {",
+            "\t\\$text .= ' (${2:' . get_post_status(\\$post) . '})';",
+            "\t$0",
+            "\treturn \\$text;",
+            "}"
+        ],
+        "description": "Filter the display text for Relationship field results"
+    },
+    "ACF Query: Taxonomy": {
+        "prefix": "acf:query:taxonomy",
+        "body": [
+            "add_filter('acf/fields/taxonomy/query', '${1:my_taxonomy_query}', 10, 3);",
+            "function ${1:my_taxonomy_query}(\\$args, \\$field, \\$post_id) {",
+            "\t\\$args['hide_empty'] = ${2:false};",
+            "\t$0",
+            "\treturn \\$args;",
+            "}"
+        ],
+        "description": "Filter the get_terms args for Taxonomy field"
+    },
+    "ACF Query: Taxonomy Result": {
+        "prefix": "acf:query:taxonomy_result",
+        "body": [
+            "add_filter('acf/fields/taxonomy/result', '${1:my_taxonomy_result}', 10, 4);",
+            "function ${1:my_taxonomy_result}(\\$text, \\$term, \\$field, \\$post_id) {",
+            "\t\\$text .= ' (${2:' . \\$term->count . '})';",
+            "\t$0",
+            "\treturn \\$text;",
+            "}"
+        ],
+        "description": "Filter the display text for Taxonomy field results"
+    },
+    "ACF Query: User": {
+        "prefix": "acf:query:user",
+        "body": [
+            "add_filter('acf/fields/user/query', '${1:my_user_query}', 10, 3);",
+            "function ${1:my_user_query}(\\$args, \\$field, \\$post_id) {",
+            "\t\\$args['role'] = '${2:author}';",
+            "\t$0",
+            "\treturn \\$args;",
+            "}"
+        ],
+        "description": "Filter the WP_User_Query args for User field"
+    },
+    "ACF Query: User Result": {
+        "prefix": "acf:query:user_result",
+        "body": [
+            "add_filter('acf/fields/user/result', '${1:my_user_result}', 10, 4);",
+            "function ${1:my_user_result}(\\$text, \\$user, \\$field, \\$post_id) {",
+            "\t\\$text .= ' (${2:' . implode(', ', \\$user->roles) . '})';",
+            "\t$0",
+            "\treturn \\$text;",
+            "}"
+        ],
+        "description": "Filter the display text for User field results"
+    },
+    "ACF Query: Google Map API": {
+        "prefix": "acf:query:google_map_api",
+        "body": [
+            "add_filter('acf/fields/google_map/api', '${1:my_google_map_api}');",
+            "function ${1:my_google_map_api}(\\$api) {",
+            "\t\\$api['key'] = '${2:YOUR_API_KEY}';",
+            "\treturn \\$api;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Set Google Maps API key for ACF Google Map fields"
+    },
+    "ACF Query: WYSIWYG Toolbars": {
+        "prefix": "acf:query:wysiwyg_toolbars",
+        "body": [
+            "add_filter('acf/fields/wysiwyg/toolbars', '${1:my_toolbars}');",
+            "function ${1:my_toolbars}(\\$toolbars) {",
+            "\t\\$toolbars['${2:Simple}'] = array();",
+            "\t\\$toolbars['${2:Simple}'][1] = array('${3:bold}', '${4:italic}', '${5:link}');",
+            "\treturn \\$toolbars;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Register a custom WYSIWYG toolbar configuration"
+    },
+    "ACF Settings: Hide Admin": {
+        "prefix": "acf:settings:hide_admin",
+        "body": [
+            "add_filter('acf/settings/show_admin', '__return_false');",
+            "$0"
+        ],
+        "description": "Hide the ACF admin menu item in production"
+    },
+    "ACF Settings: Save JSON": {
+        "prefix": "acf:settings:save_json",
+        "body": [
+            "add_filter('acf/settings/save_json', '${1:my_acf_save_json}');",
+            "function ${1:my_acf_save_json}(\\$path) {",
+            "\treturn ${2:get_stylesheet_directory() . '/acf-json'};",
+            "\t$0",
+            "}"
+        ],
+        "description": "Set custom save point for ACF Local JSON files"
+    },
+    "ACF Settings: Load JSON": {
+        "prefix": "acf:settings:load_json",
+        "body": [
+            "add_filter('acf/settings/load_json', '${1:my_acf_load_json}');",
+            "function ${1:my_acf_load_json}(\\$paths) {",
+            "\tunset(\\$paths[0]);",
+            "\t\\$paths[] = ${2:get_stylesheet_directory() . '/acf-json'};",
+            "\t\\$paths[] = ${3:plugin_dir_path(__FILE__) . 'acf-json'};",
+            "\treturn \\$paths;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Set multiple load points for ACF Local JSON files"
+    },
+    "ACF Settings: Disable REST": {
+        "prefix": "acf:settings:disable_rest",
+        "body": [
+            "add_filter('acf/settings/rest_api_enabled', '__return_false');",
+            "$0"
+        ],
+        "description": "Disable ACF REST API integration entirely"
+    },
+    "ACF Settings: REST Format": {
+        "prefix": "acf:settings:rest_format",
+        "body": [
+            "add_filter('acf/settings/rest_api_format', function() {",
+            "\treturn '${1|standard,light|}';",
+            "});",
+            "$0"
+        ],
+        "description": "Set ACF REST API response format (standard includes field objects)"
+    },
+    "ACF Settings: Options UI": {
+        "prefix": "acf:settings:options_ui",
+        "body": [
+            "add_filter('acf/settings/enable_options_pages_ui', '__return_true');",
+            "$0"
+        ],
+        "description": "Enable ACF options pages UI in admin"
+    },
+    "ACF Settings: Post Types": {
+        "prefix": "acf:settings:post_types",
+        "body": [
+            "add_filter('acf/settings/enable_post_types', '__return_true');",
+            "$0"
+        ],
+        "description": "Enable ACF custom post types UI in admin"
+    },
+    "ACF Settings: Block Args": {
+        "prefix": "acf:settings:block_args",
+        "body": [
+            "add_filter('acf/register_block_type_args', '${1:my_block_args}');",
+            "function ${1:my_block_args}(\\$args) {",
+            "\t$0",
+            "\treturn \\$args;",
+            "}"
+        ],
+        "description": "Filter ACF block registration arguments globally"
+    },
+    "ACF JSON: Save": {
+        "prefix": "acf:json:save",
+        "body": [
+            "add_filter('acf/settings/save_json', '${1:my_save_json_point}');",
+            "function ${1:my_save_json_point}(\\$path) {",
+            "\treturn ${2:get_stylesheet_directory()} . '/${3:acf-json}';",
+            "\t$0",
+            "}"
+        ],
+        "description": "Set custom Local JSON save point directory"
+    },
+    "ACF JSON: Load": {
+        "prefix": "acf:json:load",
+        "body": [
+            "add_filter('acf/settings/load_json', '${1:my_load_json_points}');",
+            "function ${1:my_load_json_points}(\\$paths) {",
+            "\tunset(\\$paths[0]); // Remove default theme path",
+            "\t\\$paths[] = ${2:get_stylesheet_directory()} . '/${3:acf-json}';",
+            "\t\\$paths[] = ${4:plugin_dir_path(__FILE__)} . '${5:acf-json}';",
+            "\treturn \\$paths;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Set multiple Local JSON load points (plugin + theme)"
+    },
+    "ACF JSON: Filename": {
+        "prefix": "acf:json:filename",
+        "body": [
+            "add_filter('acf/json/save_file_name', '${1:my_json_filename}', 10, 3);",
+            "function ${1:my_json_filename}(\\$filename, \\$post, \\$load_path) {",
+            "\t\\$filename = str_replace(",
+            "\t\tarray('group_', 'field_'),",
+            "\t\tarray(\\$post['title'] . '_group_', \\$post['title'] . '_field_'),",
+            "\t\t\\$filename",
+            "\t);",
+            "\treturn \\$filename;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Customize Local JSON filename (prefix with field group title)"
+    },
+    "ACF JSON: Save By Type": {
+        "prefix": "acf:json:save_by_type",
+        "body": [
+            "// ACF 6.2+ — save different types to different directories",
+            "add_filter('acf/settings/save_json/type=${1|acf-field-group,acf-post-type,acf-taxonomy,acf-ui-options-page|}', '${2:my_save_by_type}');",
+            "function ${2:my_save_by_type}(\\$path) {",
+            "\treturn ${3:get_stylesheet_directory()} . '/${4:acf-json}';",
+            "\t$0",
+            "}"
+        ],
+        "description": "Save different ACF JSON types to different directories (ACF 6.2+)"
+    },
+    "ACF REST: Enable": {
+        "prefix": "acf:rest:enable",
+        "body": [
+            "// Add 'show_in_rest' => 1 to your field group registration:",
+            "acf_add_local_field_group(array(",
+            "\t'key' => 'group_${1:key}',",
+            "\t'title' => '${2:Field Group}',",
+            "\t'show_in_rest' => 1,",
+            "\t'fields' => array(",
+            "\t\t$0",
+            "\t),",
+            "\t'location' => array(/* ... */),",
+            "));"
+        ],
+        "description": "Enable a field group in the REST API"
+    },
+    "ACF REST: Format Value": {
+        "prefix": "acf:rest:format_value",
+        "body": [
+            "// Variants: /type={type}, /name={name}, /key={key}",
+            "add_filter('acf/rest/format_value_for_rest/name=${1:field_name}', '${2:my_rest_format}', 10, 5);",
+            "function ${2:my_rest_format}(\\$value_formatted, \\$post_id, \\$field, \\$value, \\$format) {",
+            "\t$0",
+            "\treturn \\$value_formatted;",
+            "}"
+        ],
+        "description": "Filter field value formatting for REST API responses"
+    },
+    "ACF REST: Filter Fields": {
+        "prefix": "acf:rest:filter_fields",
+        "body": [
+            "add_filter('acf/rest/get_fields', '${1:my_rest_fields}', 10, 3);",
+            "function ${1:my_rest_fields}(\\$fields, \\$resource, \\$http_method) {",
+            "\tif (\\$http_method === 'GET') {",
+            "\t\t// Filter which fields are visible in REST responses",
+            "\t\t$0",
+            "\t}",
+            "\treturn \\$fields;",
+            "}"
+        ],
+        "description": "Filter which ACF fields are visible in REST API responses"
+    },
+    "ACF REST: Schema": {
+        "prefix": "acf:rest:schema",
+        "body": [
+            "add_filter('acf/rest/get_field_schema/name=${1:field_name}', '${2:my_rest_schema}');",
+            "function ${2:my_rest_schema}(\\$schema) {",
+            "\t\\$schema['minimum'] = ${3:0};",
+            "\t\\$schema['maximum'] = ${4:100};",
+            "\treturn \\$schema;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Customize REST API field schema (validation constraints)"
+    },
+    "ACF REST: Links": {
+        "prefix": "acf:rest:links",
+        "body": [
+            "add_filter('acf/rest/get_field_links/name=${1:field_name}', '${2:my_rest_links}');",
+            "function ${2:my_rest_links}(\\$links) {",
+            "\t$0",
+            "\treturn \\$links;",
+            "}"
+        ],
+        "description": "Control REST API embed links for a field"
+    },
+    "ACF REST: Disable": {
+        "prefix": "acf:rest:disable",
+        "body": [
+            "add_filter('acf/settings/rest_api_enabled', '__return_false');",
+            "$0"
+        ],
+        "description": "Disable ACF REST API integration entirely"
+    },
+    "ACF Pattern: Group": {
+        "prefix": "acf:pattern:group",
+        "body": [
+            "\\$${1:group} = get_field('${2:group_field}');",
+            "if (\\$${1:group}) {",
+            "\techo esc_html(\\$${1:group}['${3:sub_field_1}']);",
+            "\techo esc_html(\\$${1:group}['${4:sub_field_2}']);",
+            "\t$0",
+            "}"
+        ],
+        "description": "Display group field sub values"
+    },
+    "ACF Pattern: Gallery": {
+        "prefix": "acf:pattern:gallery",
+        "body": [
+            "\\$${1:images} = get_field('${2:gallery}');",
+            "if (\\$${1:images}) :",
+            "\tforeach (\\$${1:images} as \\$image) :",
+            "\t\techo wp_get_attachment_image(\\$image['ID'], '${3:thumbnail}');",
+            "\t\t$0",
+            "\tendforeach;",
+            "endif;"
+        ],
+        "description": "Display gallery field images using wp_get_attachment_image"
+    },
+    "ACF Pattern: Google Map": {
+        "prefix": "acf:pattern:google_map",
+        "body": [
+            "\\$${1:location} = get_field('${2:map}');",
+            "if (\\$${1:location}) :",
+            "\t\\$address = esc_html(\\$${1:location}['address']);",
+            "\t\\$lat = esc_attr(\\$${1:location}['lat']);",
+            "\t\\$lng = esc_attr(\\$${1:location}['lng']);",
+            "\t$0",
+            "endif;"
+        ],
+        "description": "Display Google Map field data (address, lat, lng)"
+    },
+    "ACF Pattern: Image": {
+        "prefix": "acf:pattern:image",
+        "body": [
+            "// Return format: array — use \\$image['ID'], \\$image['url'], \\$image['alt']",
+            "// Return format: url — use \\$image directly as src",
+            "// Return format: id — use wp_get_attachment_image(\\$image, 'size')",
+            "\\$${1:image} = get_field('${2:image}');",
+            "if (\\$${1:image}) :",
+            "\techo wp_get_attachment_image(\\$${1:image}['ID'], '${3:full}');",
+            "\t$0",
+            "endif;"
+        ],
+        "description": "Display image field (array format with wp_get_attachment_image)"
+    },
+    "ACF Pattern: File": {
+        "prefix": "acf:pattern:file",
+        "body": [
+            "\\$${1:file} = get_field('${2:file}');",
+            "if (\\$${1:file}) :",
+            "\techo '<a href=\"' . esc_url(\\$${1:file}['url']) . '\">' . esc_html(\\$${1:file}['filename']) . '</a>';",
+            "\t$0",
+            "endif;"
+        ],
+        "description": "Display file field as download link"
+    },
+    "ACF Pattern: Link": {
+        "prefix": "acf:pattern:link",
+        "body": [
+            "\\$${1:link} = get_field('${2:link}');",
+            "if (\\$${1:link}) :",
+            "\t\\$target = \\$${1:link}['target'] ? \\$${1:link}['target'] : '_self';",
+            "\techo '<a href=\"' . esc_url(\\$${1:link}['url']) . '\" target=\"' . esc_attr(\\$target) . '\">' . esc_html(\\$${1:link}['title']) . '</a>';",
+            "\t$0",
+            "endif;"
+        ],
+        "description": "Display link field with proper target handling"
+    },
+    "ACF Pattern: Relationship": {
+        "prefix": "acf:pattern:relationship",
+        "body": [
+            "\\$${1:posts} = get_field('${2:relationship_field}');",
+            "if (\\$${1:posts}) :",
+            "\tforeach (\\$${1:posts} as \\$post) :",
+            "\t\tsetup_postdata(\\$post);",
+            "\t\tthe_title();",
+            "\t\tthe_excerpt();",
+            "\t\t$0",
+            "\tendforeach;",
+            "\twp_reset_postdata();",
+            "endif;"
+        ],
+        "description": "Display relationship field posts with setup_postdata/wp_reset_postdata"
+    },
+    "ACF Pattern: Taxonomy": {
+        "prefix": "acf:pattern:taxonomy",
+        "body": [
+            "\\$${1:terms} = get_field('${2:taxonomy_field}');",
+            "if (\\$${1:terms}) :",
+            "\tforeach (\\$${1:terms} as \\$term) :",
+            "\t\techo '<a href=\"' . esc_url(get_term_link(\\$term)) . '\">' . esc_html(\\$term->name) . '</a>';",
+            "\t\t$0",
+            "\tendforeach;",
+            "endif;"
+        ],
+        "description": "Display taxonomy field terms with term links"
+    },
+    "ACF Pattern: Post Object": {
+        "prefix": "acf:pattern:post_object",
+        "body": [
+            "\\$${1:post_object} = get_field('${2:post_object_field}');",
+            "if (\\$${1:post_object}) :",
+            "\tsetup_postdata(\\$GLOBALS['post'] =& \\$${1:post_object});",
+            "\tthe_title();",
+            "\tthe_permalink();",
+            "\t$0",
+            "\twp_reset_postdata();",
+            "endif;"
+        ],
+        "description": "Display post object field with setup_postdata"
+    },
+    "ACF Pattern: Color": {
+        "prefix": "acf:pattern:color",
+        "body": [
+            "\\$${1:color} = get_field('${2:color}');",
+            "if (\\$${1:color}) :",
+            "\techo '<div style=\"background-color: ' . esc_attr(\\$${1:color}) . ';\">${3:Content}</div>';",
+            "\t$0",
+            "endif;"
+        ],
+        "description": "Display color picker value as inline style"
+    },
+    "ACF Pattern: Query Meta": {
+        "prefix": "acf:pattern:query_meta",
+        "body": [
+            "\\$${1:posts} = get_posts(array(",
+            "\t'post_type' => '${2:post}',",
+            "\t'meta_query' => array(",
+            "\t\tarray(",
+            "\t\t\t'key' => '${3:field_name}',",
+            "\t\t\t'value' => '${4:value}',",
+            "\t\t\t'compare' => '${5|=,!=,>,>=,<,<=,LIKE,NOT LIKE,IN,NOT IN,EXISTS,NOT EXISTS|}',",
+            "\t\t),",
+            "\t),",
+            "\t'numberposts' => ${6:-1},",
+            "));",
+            "$0"
+        ],
+        "description": "WP_Query posts by ACF meta field value"
+    },
+    "ACF Pattern: Order By Meta": {
+        "prefix": "acf:pattern:order_by_meta",
+        "body": [
+            "\\$${1:query} = new WP_Query(array(",
+            "\t'post_type' => '${2:post}',",
+            "\t'meta_key' => '${3:field_name}',",
+            "\t'orderby' => '${4|meta_value,meta_value_num|}',",
+            "\t'order' => '${5|ASC,DESC|}',",
+            "));",
+            "$0"
+        ],
+        "description": "Order posts by ACF field value using meta_key"
+    },
+    "ACF Pattern: Bidirectional": {
+        "prefix": "acf:pattern:bidirectional",
+        "body": [
+            "// Legacy bidirectional relationship (ACF 6.2+ has native support)",
+            "add_filter('acf/update_value/name=${1:related_posts}', '${2:bidirectional_update}', 10, 3);",
+            "function ${2:bidirectional_update}(\\$value, \\$post_id, \\$field) {",
+            "\t\\$field_name = \\$field['name'];",
+            "\t\\$field_key = \\$field['key'];",
+            "\t\\$global_name = 'is_updating_' . \\$field_name;",
+            "\tif (!empty(\\$GLOBALS[\\$global_name])) return \\$value;",
+            "\t\\$GLOBALS[\\$global_name] = 1;",
+            "\t\\$old_value = get_field(\\$field_name, \\$post_id, false);",
+            "\tif (is_array(\\$old_value)) {",
+            "\t\tforeach (\\$old_value as \\$old_id) {",
+            "\t\t\t\\$related = get_field(\\$field_name, \\$old_id, false);",
+            "\t\t\tif (is_array(\\$related)) {",
+            "\t\t\t\t\\$related = array_diff(\\$related, array(\\$post_id));",
+            "\t\t\t\tupdate_field(\\$field_key, \\$related, \\$old_id);",
+            "\t\t\t}",
+            "\t\t}",
+            "\t}",
+            "\tif (is_array(\\$value)) {",
+            "\t\tforeach (\\$value as \\$new_id) {",
+            "\t\t\t\\$related = get_field(\\$field_name, \\$new_id, false);",
+            "\t\t\tif (!is_array(\\$related)) \\$related = array();",
+            "\t\t\tif (!in_array(\\$post_id, \\$related)) {",
+            "\t\t\t\t\\$related[] = \\$post_id;",
+            "\t\t\t\tupdate_field(\\$field_key, \\$related, \\$new_id);",
+            "\t\t\t}",
+            "\t\t}",
+            "\t}",
+            "\t\\$GLOBALS[\\$global_name] = 0;",
+            "\treturn \\$value;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Legacy bidirectional relationship sync (for ACF < 6.2)"
+    },
+    "ACF Pattern: Dynamic Choices": {
+        "prefix": "acf:pattern:dynamic_choices",
+        "body": [
+            "add_filter('acf/load_field/name=${1:my_select}', '${2:populate_choices}');",
+            "function ${2:populate_choices}(\\$field) {",
+            "\t\\$field['choices'] = array();",
+            "\t\\$posts = get_posts(array(",
+            "\t\t'post_type' => '${3:page}',",
+            "\t\t'numberposts' => -1,",
+            "\t\t'orderby' => 'title',",
+            "\t\t'order' => 'ASC',",
+            "\t));",
+            "\tforeach (\\$posts as \\$post) {",
+            "\t\t\\$field['choices'][\\$post->ID] = \\$post->post_title;",
+            "\t}",
+            "\treturn \\$field;",
+            "\t$0",
+            "}"
+        ],
+        "description": "Dynamically populate select/checkbox choices from posts"
+    },
+    "ACF If: Field": {
+        "prefix": "acf:if:field",
+        "body": [
+            "if (get_field('${1:field_name}')) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Check if a field has a value (truthy check)"
+    },
+    "ACF If: Rows": {
+        "prefix": "acf:if:rows",
+        "body": [
+            "if (have_rows('${1:repeater_name}')) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Check if a repeater/flex/group field has rows"
+    },
+    "ACF If: Equals": {
+        "prefix": "acf:if:equals",
+        "body": [
+            "if (get_field('${1:field_name}') === '${2:value}') {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Check if field value equals a specific value"
+    },
+    "ACF If: Exists": {
+        "prefix": "acf:if:exists",
+        "body": [
+            "if (function_exists('get_field')) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Check if ACF is active before using ACF functions"
+    },
+    "ACF Woo: Product": {
+        "prefix": "acf:woo:product",
+        "body": [
+            "// Location rule: post_type == product",
+            "\\$${1:value} = get_field('${2:field_name}', \\$product->get_id());",
+            "$0"
+        ],
+        "description": "Get ACF field from a WooCommerce product"
+    },
+    "ACF Woo: Order": {
+        "prefix": "acf:woo:order",
+        "body": [
+            "// Location rule: post_type == shop_order (or HPOS: order_edit)",
+            "\\$${1:value} = get_field('${2:field_name}', \\$order_id);",
+            "$0"
+        ],
+        "description": "Get ACF field from a WooCommerce order"
+    },
+    "ACF Woo: Category": {
+        "prefix": "acf:woo:category",
+        "body": [
+            "// Location rule: taxonomy == product_cat",
+            "\\$${1:value} = get_field('${2:field_name}', 'term_' . \\$term_id);",
+            "$0"
+        ],
+        "description": "Get ACF field from a WooCommerce product category"
+    },
+    "ACF Woo: Single Product": {
+        "prefix": "acf:woo:single_product",
+        "body": [
+            "add_action('woocommerce_single_product_summary', '${1:show_acf_product_fields}', ${2:25});",
+            "function ${1:show_acf_product_fields}() {",
+            "\t\\$${3:value} = get_field('${4:field_name}');",
+            "\tif (\\$${3:value}) {",
+            "\t\techo '<p>' . esc_html(\\$${3:value}) . '</p>';",
+            "\t}",
+            "\t$0",
+            "}"
+        ],
+        "description": "Display ACF field on WooCommerce single product page"
+    },
+    "ACF Woo: Archive": {
+        "prefix": "acf:woo:archive",
+        "body": [
+            "add_action('woocommerce_after_shop_loop_item', '${1:show_acf_archive_fields}', ${2:15});",
+            "function ${1:show_acf_archive_fields}() {",
+            "\t\\$${3:value} = get_field('${4:field_name}');",
+            "\tif (\\$${3:value}) {",
+            "\t\techo '<p>' . esc_html(\\$${3:value}) . '</p>';",
+            "\t}",
+            "\t$0",
+            "}"
+        ],
+        "description": "Display ACF field on WooCommerce product archive/shop page"
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "ACF Block: Json": {
+        "prefix": "acf:block:json",
+        "body": [
+            "{",
+            "\t\"name\": \"acf/${1:block-name}\",",
+            "\t\"title\": \"${2:Block Title}\",",
+            "\t\"description\": \"${3:A custom block.}\",",
+            "\t\"category\": \"${4|formatting,common,layout,widgets,embed|}\",",
+            "\t\"icon\": \"${5:admin-star}\",",
+            "\t\"keywords\": [\"${6:keyword}\"],",
+            "\t\"acf\": {",
+            "\t\t\"mode\": \"${7|preview,edit,auto|}\",",
+            "\t\t\"renderTemplate\": \"${8:template.php}\",",
+            "\t\t\"blockVersion\": 2",
+            "\t},",
+            "\t\"supports\": {",
+            "\t\t\"anchor\": true,",
+            "\t\t\"align\": true,",
+            "\t\t\"mode\": true,",
+            "\t\t\"multiple\": true,",
+            "\t\t\"jsx\": ${9|true,false|}",
+            "\t}",
+            "}",
+            "$0"
+        ],
+        "description": "ACF block.json scaffold with acf key, supports, and metadata"
+    }
+}
